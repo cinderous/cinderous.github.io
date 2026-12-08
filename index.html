@@ -3,145 +3,64 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Cinderous — Pixel emotes and The Seven</title>
-  <meta name="description" content="Cinderous makes pixel emotes and small animated characters. Home of The Seven: the deadly sins, made cute and friendly.">
+  <title>Cinderous — Rex</title>
+  <meta name="description" content="Cinderous: Rex's home base. Valorant, pixel emotes and art. Find me on TikTok, YouTube, X, Instagram and Ko-fi.">
   <link rel="canonical" href="https://cinderous.me/">
-  <meta property="og:title" content="Cinderous">
-  <meta property="og:description" content="Pixel emotes and The Seven, the deadly sins made cute and friendly.">
+  <meta property="og:title" content="Cinderous — Rex">
+  <meta property="og:description" content="Valorant, pixel emotes and art. All my links in one place.">
   <meta property="og:url" content="https://cinderous.me/">
   <meta property="og:type" content="website">
-  <meta property="og:image" content="https://cinderous.me/anubis-share.png">
-  <meta property="og:image:alt" content="Three frames of Anubis descending, landing, and standing.">
+  <meta property="og:image" content="https://cinderous.me/cinderous-arrives-still.jpg">
   <style>
-    :root { color-scheme: dark; --ink: #19181c; --text: #f4eee6; --muted: #c2b9bd; --gold: #d5d590; --violet: #dfcce7; --rule: #423c44; }
+    :root { color-scheme: dark; --ink: #19181c; --card: #221f25; --text: #f4eee6; --muted: #c2b9bd; --gold: #d5d590; --violet: #dfcce7; --rule: #423c44; }
     * { box-sizing: border-box; }
-    body { max-width: 68rem; margin: auto; padding: 0 clamp(1.1rem, 5vw, 4rem) 3rem; background: var(--ink); color: var(--text); font: 1rem/1.5 system-ui, sans-serif; }
-    a { color: inherit; text-underline-offset: .25em; }
-    a:focus-visible { outline: 3px solid var(--gold); outline-offset: 4px; }
-    .mast, .caption { display: flex; align-items: center; justify-content: space-between; gap: .85rem; }
-    .mast { padding: 1.4rem 0; border-bottom: 1px solid var(--rule); }
-    .brand { font-weight: 750; font-size: 1.2rem; letter-spacing: .08em; text-decoration: none; }
-    .brand span, .signature { color: var(--gold); }
-    .mast nav { display: flex; gap: 1.1rem; }
-    .mast nav, .caption, .byline { font-size: .85rem; color: var(--muted); }
-    .feature { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: clamp(2rem, 6vw, 5rem); padding: clamp(2rem, 6vw, 4.5rem) 0; }
-    .byline { margin: 0; }
-    h1 { margin: .5rem 0 1rem; font: 500 clamp(3.4rem, 7vw, 6rem)/.95 Georgia, serif; letter-spacing: -.055em; }
-    h1 em { display: block; color: var(--violet); font-weight: inherit; }
-    .bio { max-width: 36ch; }
-    .signature { margin: 1.25rem 0 0; font: italic 1.1rem Georgia, serif; }
-    figure { margin: 0; min-width: 0; }
-    .stage, .thumb { display: grid; place-items: center; overflow: hidden; }
-    .stage { aspect-ratio: 4 / 3; background: radial-gradient(ellipse at 50% 70%, #b4a5b5, #94849b 70%); }
-    .sprite { display: block; image-rendering: pixelated; object-fit: contain; }
-    .stage .sprite { width: min(224px, 100%); height: auto; }
-    .caption { padding-top: .6rem; flex-wrap: wrap; }
-    section.block { padding: 1.3rem 0 2.5rem; border-top: 1px solid var(--rule); }
-    h2 { margin: 0 0 .4rem; font: 500 1.65rem Georgia, serif; }
-    .lede { margin: 0 0 1.2rem; color: var(--muted); max-width: 52ch; }
-    .seven { display: grid; grid-template-columns: repeat(7, 1fr); gap: .6rem; padding: 0; margin: 0; list-style: none; }
-    .seven li { border: 1px solid var(--rule); padding: .8rem .5rem; text-align: center; font-size: .9rem; color: var(--muted); }
-    .seven li a { display: block; color: var(--gold); text-decoration: none; }
-    .seven li a:hover { text-decoration: underline; }
-    .seven small { display: block; font-size: .72rem; margin-top: .2rem; }
-    .works { display: grid; grid-template-columns: 1fr 1.6fr; gap: 1rem; }
-    .work { min-width: 0; text-decoration: none; }
-    .work:hover .name, .work:focus-visible .name { text-decoration: underline; }
-    .thumb { height: clamp(7rem, 14vw, 10rem); }
-    .study { background: #b8adba; }
-    .phoenix { background: #302527; }
-    .thumb .sprite { width: 112px; max-width: 100%; height: auto; }
-    .phoenix img { display: block; width: 100%; height: 100%; object-fit: contain; }
-    .name { display: block; margin-top: .5rem; font-size: .9rem; }
-    .offer { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; padding: 0; margin: 0; list-style: none; }
-    .offer li { border-left: 2px solid var(--gold); padding: .2rem 0 .2rem .9rem; }
-    .offer strong { display: block; font-weight: 600; }
-    .offer span { color: var(--muted); font-size: .9rem; }
-    footer .links { display: flex; flex-wrap: wrap; gap: .5rem 1.1rem; }
-    footer { padding-top: 1.3rem; border-top: 1px solid var(--rule); font-size: .85rem; color: var(--muted); display: flex; justify-content: space-between; flex-wrap: wrap; gap: .8rem; }
-    @media (max-width: 42rem) {
-      .feature { grid-template-columns: 1fr; gap: 1.5rem; }
-      h1 em { display: inline; }
-      .seven { grid-template-columns: repeat(4, 1fr); }
-      .works, .offer { grid-template-columns: 1fr; }
-      .phoenix { height: auto; aspect-ratio: 16 / 9; }
-    }
+    body { margin: 0; min-height: 100vh; display: flex; justify-content: center; background: var(--ink); color: var(--text); font: 1rem/1.5 system-ui, sans-serif; }
+    main { width: 100%; max-width: 28rem; padding: 3rem 1.25rem 2.5rem; text-align: center; }
+    a { color: inherit; }
+    a:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+    .hero { margin: 0; border-radius: 12px; overflow: hidden; border: 1px solid var(--rule); aspect-ratio: 16 / 9; background: #000; }
+    .hero img, .hero video { display: block; width: 100%; height: 100%; object-fit: cover; }
+    .hero img { display: none; }
+    @media (prefers-reduced-motion: reduce) { .hero video { display: none; } .hero img { display: block; } }
+    h1 { margin: 1rem 0 .15rem; font: 500 2.4rem/1 Georgia, serif; letter-spacing: -.03em; }
+    .who { margin: 0; color: var(--violet); }
+    .tags { margin: .35rem 0 0; font-size: .85rem; color: var(--muted); }
+    ul { list-style: none; padding: 0; margin: 2rem 0 0; display: grid; gap: .75rem; }
+    .link { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 1rem 1.15rem; background: var(--card); border: 1px solid var(--rule); border-radius: 12px; text-decoration: none; transition: border-color .15s; }
+    .link:hover { border-color: var(--gold); }
+    .link strong { font-weight: 600; }
+    .link span { color: var(--muted); font-size: .9rem; }
+    .link.main { border-color: var(--gold); }
+    .signature { margin: 2.2rem 0 0; color: var(--gold); font: italic 1.05rem Georgia, serif; }
+    footer { margin-top: 2rem; font-size: .8rem; color: var(--muted); display: flex; flex-wrap: wrap; justify-content: center; gap: .4rem 1rem; }
+    @media (prefers-reduced-motion: reduce) { .link { transition: none; } }
   </style>
 </head>
-<body id="top">
-  <header class="mast">
-    <a class="brand" href="#top" aria-label="Cinderous home">CINDEROUS<span>.ME</span></a>
-    <nav aria-label="Sections">
-      <a href="#seven">The Seven</a>
-      <a href="#work">Work</a>
-      <a href="#emotes">Emotes</a>
-    </nav>
-  </header>
+<body>
   <main>
-    <section class="feature" aria-labelledby="title">
-      <div>
-        <p class="byline">Art by Cinderous</p>
-        <h1 id="title">Anubis <em>Arrives</em></h1>
-        <p class="bio">Pixel emotes and small animated characters for chat, streams and communities. Dusky colors, bold landings.</p>
-        <p class="signature">Prideful Being Grounded</p>
-      </div>
-      <figure>
-        <a class="stage" href="CinderousArrives.gif" aria-label="Open the Anubis Arrives landing GIF">
-          <picture>
-            <source media="(prefers-reduced-motion: no-preference)" srcset="cinderousarrives2.gif">
-            <img class="sprite" src="arrives-held.png" width="112" height="112" alt="An ash-gold jackal lands with both feet planted.">
-          </picture>
-        </a>
-        <figcaption class="caption"><span>Frames by Cinderous</span><a href="cinderousarrives2.gif">Open landing GIF</a></figcaption>
-      </figure>
-    </section>
+    <figure class="hero">
+      <video src="cinderous-arrives.mp4" poster="cinderous-arrives-still.jpg" width="800" height="450" autoplay muted loop playsinline aria-label="Overwatch highlight intro: Cinderous as Pharah in the Anubis skin."></video>
+      <img src="cinderous-arrives-still.jpg" width="800" height="450" alt="Overwatch highlight intro: Cinderous as Pharah in the Anubis skin.">
+    </figure>
+    <h1>Cinderous</h1>
+    <p class="who">Rex</p>
+    <p class="tags">Valorant · pixel emotes · art</p>
 
-    <section class="block" id="seven" aria-labelledby="seven-title">
-      <h2 id="seven-title">The Seven</h2>
-      <p class="lede">The seven deadly sins, made cute and friendly. One character at a time, each one a set of emotes.</p>
-      <ul class="seven">
-        <li><a href="pride/">Pride<small>Now</small></a></li>
-        <li>Greed<small>Soon</small></li>
-        <li>Wrath<small>Soon</small></li>
-        <li>Envy<small>Soon</small></li>
-        <li>Lust<small>Soon</small></li>
-        <li>Gluttony<small>Soon</small></li>
-        <li>Sloth<small>Soon</small></li>
-      </ul>
-    </section>
+    <ul>
+      <li><a class="link main" href="https://www.tiktok.com/@cinderousrex" rel="me"><strong>TikTok</strong><span>@cinderousrex</span></a></li>
+      <li><a class="link" href="https://www.youtube.com/@CinderousRex" rel="me"><strong>YouTube</strong><span>@CinderousRex</span></a></li>
+      <li><a class="link" href="https://x.com/cinderousrex" rel="me"><strong>X (Twitter)</strong><span>@cinderousrex</span></a></li>
+      <li><a class="link" href="https://www.instagram.com/cinderousrex/" rel="me"><strong>Instagram</strong><span>@cinderousrex</span></a></li>
+      <li><a class="link" href="https://ko-fi.com/cinderous" rel="me"><strong>Support on Ko-fi</strong><span>ko-fi.com/cinderous</span></a></li>
+    </ul>
 
-    <section class="block" id="work" aria-labelledby="work-title">
-      <h2 id="work-title">Frame studies</h2>
-      <p class="lede">Animation and color experiments.</p>
-      <div class="works">
-        <a class="work" href="CinderousArrives.gif">
-          <span class="thumb study"><img class="sprite" src="arrives-held.png" width="112" height="112" alt="Anubis landing, held frame."></span>
-          <span class="name">Anubis Arrives</span>
-        </a>
-        <a class="work" href="desaturatedasmyshadowkeptburning.gif">
-          <span class="thumb phoenix"><img src="desaturatedasmyshadowkeptburning.png" width="1280" height="720" alt="A fan-art figure raises flaming fists."></span>
-          <span class="name">Desaturated as my shadow kept burning.</span>
-        </a>
-      </div>
-    </section>
+    <p class="signature">Prideful Being Grounded</p>
 
-    <section class="block" id="emotes" aria-labelledby="emotes-title">
-      <h2 id="emotes-title">Emotes</h2>
-      <p class="lede">What Cinderous makes:</p>
-      <ul class="offer">
-        <li><strong>Pixel emotes</strong><span>112 × 112, sized for chat.</span></li>
-        <li><strong>Animated emotes</strong><span>Short loops and landings.</span></li>
-        <li><strong>Character sets</strong><span>A mascot with a full emote kit.</span></li>
-      </ul>
-    </section>
-  </main>
-  <footer>
-    <span>© Cinderous</span>
-    <span class="links">
+    <footer>
+      <a href="crosshairs.html">My crosshair</a>
+      <a href="pride/">The Seven</a>
       <a href="mailto:cinderousme@gmail.com">cinderousme@gmail.com</a>
-      <a href="https://ko-fi.com/cinderous">Support on Ko-fi</a>
-      <a href="https://www.youtube.com/@CinderousRex">YouTube</a>
-    </span>
-  </footer>
+    </footer>
+  </main>
 </body>
 </html>
