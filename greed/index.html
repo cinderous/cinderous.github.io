@@ -21,7 +21,7 @@
     .brand span { color: var(--gold); }
     .mast nav, .byline, .caption { font-size: .85rem; color: var(--muted); }
     .mast nav a + a { margin-left: 1rem; }
-    .feature { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: clamp(2rem, 6vw, 5rem); padding: clamp(2rem, 6vw, 4.5rem) 0; }
+    .feature { display: grid; grid-template-columns: 1fr; align-items: center; gap: clamp(2rem, 6vw, 5rem); padding: clamp(2rem, 6vw, 4.5rem) 0; }
     .byline { margin: 0; }
     h1 { margin: .5rem 0 1rem; font: 500 clamp(3.4rem, 7vw, 6rem)/.95 Georgia, serif; letter-spacing: -.055em; }
     h1 em { display: block; color: var(--coin); font-weight: inherit; }
@@ -29,12 +29,6 @@
     .signature { margin: 1.25rem 0 0; font: 1.35rem Georgia, serif; color: var(--coin); }
     .signature small { display: block; margin-top: .2rem; font: italic .95rem Georgia, serif; color: var(--muted); }
     figure { margin: 0; min-width: 0; }
-    .stage { display: grid; place-items: center; overflow: hidden; aspect-ratio: 4 / 3; background: radial-gradient(ellipse at 50% 70%, #6b5a3a, #2b2620 72%); }
-    /* Placeholder: a mon coin (一文) with its square hole, until Greed's sprite exists */
-    .coin { position: relative; width: min(9rem, 40%); aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #f6dd8c, var(--coin) 45%, var(--copper)); box-shadow: inset 0 0 0 .45rem #c99a45, 0 .6rem 1.5rem #0008; animation: bob 3s ease-in-out infinite; }
-    .coin::after { content: ""; position: absolute; inset: 37%; background: #3a3127; box-shadow: inset 0 0 0 .2rem #a77a3a; }
-    @keyframes bob { 50% { transform: translateY(-.5rem) rotate(6deg); } }
-    @media (prefers-reduced-motion: reduce) { .coin { animation: none; } }
     .caption { padding-top: .6rem; }
     section.sheet, section.ritual { padding-top: 1.3rem; border-top: 1px solid var(--rule); }
     section.ritual { margin-top: 2.5rem; }
@@ -43,8 +37,8 @@
     dt { color: var(--gold); font-size: .85rem; letter-spacing: .04em; text-transform: uppercase; padding-top: .15rem; }
     dd { margin: 0; }
     .steps { counter-reset: step; list-style: none; padding: 0; margin: 0; display: grid; gap: 1.3rem; max-width: 48rem; }
-    .steps li { counter-increment: step; display: grid; grid-template-columns: 2.2rem 1fr; gap: .2rem 1rem; }
-    .steps li::before { content: counter(step); grid-row: span 3; display: grid; place-items: center; width: 2.2rem; height: 2.2rem; border-radius: 50%; border: 1px solid var(--coin); color: var(--coin); font: 1.1rem Georgia, serif; }
+    .steps > li { counter-increment: step; display: grid; grid-template-columns: 2.2rem 1fr; gap: .2rem 1rem; }
+    .steps > li::before { content: counter(step); grid-row: span 3; display: grid; place-items: center; width: 2.2rem; height: 2.2rem; border-radius: 50%; border: 1px solid var(--coin); color: var(--coin); font: 1.1rem Georgia, serif; }
     .steps h3 { margin: 0; font: 500 1.15rem Georgia, serif; }
     .steps p { margin: 0; color: var(--muted); }
     .jp { color: var(--coin); font-size: 1.15rem; }
@@ -73,15 +67,9 @@
       <div>
         <p class="byline">The second of seven</p>
         <h1 id="title">Greed <em>Signs</em></h1>
-        <p class="bio">He doesn't say "good game." He signs it, the whole team's effort under one bold name, as if his signature mattered enough to speak for everyone. Greedy, loud, a little lost, generous underneath.</p>
+        <p class="bio">He doesn't say "good game." He signs it, the whole team's effort under one bold name, as if his signature mattered enough to speak for everyone. Greedy, loud, a little lost, generous underneath. Everything he says comes back to him.</p>
         <p class="signature" lang="ja">一文惜み無特に<small lang="en">Without begrudging a single penny</small></p>
       </div>
-      <figure>
-        <div class="stage">
-          <div class="coin" role="img" aria-label="A gold coin with a square hole, bobbing in place."></div>
-        </div>
-        <figcaption class="caption">Placeholder coin. Greed's own sprite is in progress.</figcaption>
-      </figure>
     </section>
 
     <section class="ritual" id="ritual" aria-labelledby="ritual-title">
@@ -92,12 +80,12 @@
           <p>When the match ends, Greed skips "GG" and signs the game instead: <span class="jp" lang="ja">一文惜み無特に</span>. He wrote it the greedy way, grabbing the words without stopping to count them.</p>
         </li>
         <li>
-          <h3>Talking in reverse</h3>
-          <p>Speak to Greed before he signs, or in the next game, and he'll still want to talk. If he's unhappy, he talks intensely about what <em>you</em> want, but everything comes out backwards, the way <span class="reverse">Sour Red Nic</span> is <span class="reverse">ciN deR ruoS</span>, Cinderous read in reverse.</p>
+          <h3>Why he won't say GG</h3>
+          <p>Greed has his own way of speaking, and he keeps it to himself. <span class="reverse">gg</span> is the one phrase he won't touch: it reads the same both ways, the same for both teams, and Greed doesn't split anything. So he signs instead.</p>
         </li>
         <li>
           <h3>The extra R</h3>
-          <p>Reverse the name and there's one R too many. That R is the moment Greed realizes there's more to himself than he counted. Then he signs differently: <span class="jp" lang="ja">一文惜しみの百知らず</span>, stingy with one coin, blind to a hundred.</p>
+          <p>The one word Greed can't fold is his own name. Read Cinderous back and it never closes; there's always a letter left over. That leftover is the moment Greed realizes there's more to himself than he counted. Then he signs differently: <span class="jp" lang="ja">一文惜しみの百知らず</span>, stingy with one coin, blind to a hundred.</p>
         </li>
       </ol>
     </section>
@@ -109,10 +97,12 @@
         <dd>Greed — for recognition more than riches.</dd>
         <dt>Moment</dt>
         <dd>The signing: the end of a match, claimed with one bold name.</dd>
+        <dt>Speech</dt>
+        <dd>His own, forwards and back. He won't explain it. It's his.</dd>
         <dt>Personality</dt>
         <dd>Bold · talkative · keeps score · generous underneath.</dd>
         <dt>Signatures</dt>
-        <dd><span lang="ja">一文惜み無特に</span> (opening) · <span lang="ja">一文惜しみの百知らず</span> (the extra R)</dd>
+        <dd><span lang="ja">一文惜み無特に</span> (the signing) · <span lang="ja">一文惜しみの百知らず</span> (the extra R)</dd>
         <dt>Palette</dt>
         <dd>
           <span class="swatches">
@@ -128,7 +118,7 @@
     </section>
 
     <section class="seven" aria-label="The seven">
-      <p>The seven, cute and friendly:</p>
+      <p>The seven deadly sins:</p>
       <ol>
         <li><a href="../pride/">Pride</a></li>
         <li class="current" aria-current="page">Greed</li>
