@@ -31,6 +31,14 @@
     .link strong { font-weight: 600; }
     .link span { color: var(--muted); font-size: .9rem; }
     .link.main { border-color: var(--gold); }
+    .seven { margin: 2.2rem 0 0; padding-top: 1.6rem; border-top: 1px solid var(--rule); }
+    .seven h2 { margin: 0; font: 500 1.5rem Georgia, serif; }
+    .seven p { margin: .3rem 0 1rem; color: var(--muted); font-size: .9rem; }
+    .seven ol { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: .5rem; }
+    .seven li { border: 1px solid var(--rule); border-radius: 10px; padding: .7rem .3rem; font-size: .9rem; color: var(--muted); }
+    .seven li a { display: block; color: var(--gold); text-decoration: none; font-weight: 600; }
+    .seven li a:hover { text-decoration: underline; }
+    .seven small { display: block; font-size: .72rem; margin-top: .15rem; color: var(--muted); font-weight: 400; }
     .signature { margin: 2.2rem 0 0; color: var(--gold); font: italic 1.05rem Georgia, serif; }
     footer { margin-top: 2rem; font-size: .8rem; color: var(--muted); display: flex; flex-wrap: wrap; justify-content: center; gap: .4rem 1rem; }
     @media (prefers-reduced-motion: reduce) { .link { transition: none; } }
@@ -48,17 +56,30 @@
 
     <ul>
       <li><a class="link main" href="https://www.tiktok.com/@cinderousrex" rel="me"><strong>TikTok</strong><span>@cinderousrex</span></a></li>
-      <li><a class="link" href="https://www.youtube.com/@CinderousRex" rel="me"><strong>YouTube</strong><span>@CinderousRex</span></a></li>
+      <li><a class="link" href="https://www.youtube.com/@cinderousrex" rel="me"><strong>YouTube</strong><span>@cinderousrex</span></a></li>
       <li><a class="link" href="https://x.com/cinderousrex" rel="me"><strong>X (Twitter)</strong><span>@cinderousrex</span></a></li>
       <li><a class="link" href="https://www.instagram.com/cinderousrex/" rel="me"><strong>Instagram</strong><span>@cinderousrex</span></a></li>
       <li><a class="link" href="https://ko-fi.com/cinderous" rel="me"><strong>Support on Ko-fi</strong><span>ko-fi.com/cinderous</span></a></li>
     </ul>
 
+    <section class="seven" aria-labelledby="seven-title">
+      <h2 id="seven-title">The Seven</h2>
+      <p>The seven deadly sins.</p>
+      <ol>
+        <li><a href="pride/">Pride<small>The first</small></a></li>
+        <li><a href="greed/">Greed<small>The second</small></a></li>
+        <li><a href="gluttony/">Gluttony<small>健啖</small></a></li>
+        <li><a href="envy/">Envy<small>Unfinished</small></a></li>
+        <li>Wrath<small>Soon</small></li>
+        <li>Lust<small>Soon</small></li>
+        <li>Sloth<small>Soon</small></li>
+      </ol>
+    </section>
+
     <p class="signature">Prideful Being Grounded</p>
 
     <footer>
       <a href="crosshairs.html">My crosshair</a>
-      <a href="pride/">The Seven</a>
       <a href="mailto:cinderousme@gmail.com">cinderousme@gmail.com</a>
     </footer>
   </main>
