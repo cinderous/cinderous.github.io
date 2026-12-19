@@ -1,0 +1,116 @@
+/* Cinderous — black, gold, ember. One reflection. */
+
+:root {
+  color-scheme: dark;
+  --bg: #0d0b09;
+  --line: #2e261d;
+  --text: #ece4d6;
+  --muted: #9a8f7f;
+  --gold: #d9ad5b;
+  --gold-hi: #f3d58a;
+  --ember: #e8622c;
+  --display: "Cinzel", "Trajan Pro", Georgia, "Times New Roman", serif;
+  --font: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg);
+  color: var(--text);
+  font: 400 1rem/1.6 var(--font);
+  -webkit-font-smoothing: antialiased;
+}
+
+img { display: block; max-width: 100%; height: auto; }
+a { color: var(--gold); text-decoration: none; }
+a:hover { color: var(--gold-hi); }
+:focus-visible { outline: 2px solid var(--ember); outline-offset: 4px; border-radius: 2px; }
+
+/* Header */
+.site-header { padding: 1.25rem clamp(1.25rem, 5vw, 3rem); }
+.brand {
+  display: inline-flex; align-items: center; gap: .55rem;
+  color: var(--text);
+  font: 600 1rem/1 var(--display); letter-spacing: .12em; text-transform: uppercase;
+}
+
+/* Page */
+main {
+  flex: 1;
+  width: 100%;
+  max-width: 64rem;
+  margin: 0 auto;
+  padding: clamp(2rem, 8vh, 5rem) clamp(1.25rem, 5vw, 3rem) 3rem;
+  text-align: center;
+}
+
+h1 {
+  margin: 0;
+  font: 600 clamp(2.75rem, 10vw, 5.5rem)/1 var(--display);
+  letter-spacing: .08em;
+  color: var(--gold-hi);
+}
+.sub { margin: 1rem 0 0; color: var(--muted); font-style: italic; }
+
+/* The reflection: the light figure on one side of a glowing mirror line,
+   the ember figure on the other, flipped so the two face each other. */
+.reflection {
+  display: grid;
+  margin: clamp(2.5rem, 8vh, 4.5rem) 0;
+}
+.reflection img { width: 100%; }
+.threshold {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold) 20%, var(--ember) 50%, var(--gold) 80%, transparent);
+  box-shadow: 0 0 14px 1px rgba(232, 98, 44, .55);
+}
+.below {
+  transform: scaleX(-1);
+  -webkit-mask-image: radial-gradient(ellipse at center, #000 62%, transparent 100%);
+  mask-image: radial-gradient(ellipse at center, #000 62%, transparent 100%);
+  animation: emerge 2.4s ease-out both;
+  animation-delay: .4s;
+}
+@keyframes emerge {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .below { animation: none; }
+}
+
+/* Wide screens: side by side, the mirror stands upright between them. */
+@media (min-width: 760px) {
+  main { max-width: 96rem; }
+  .reflection {
+    grid-template-columns: 1fr 1px 1fr;
+    align-items: center;
+    gap: 0 clamp(.5rem, 2vw, 1.5rem);
+  }
+  .threshold {
+    width: 1px; height: 80%;
+    background: linear-gradient(180deg, transparent, var(--gold) 20%, var(--ember) 50%, var(--gold) 80%, transparent);
+  }
+}
+
+/* Words */
+.words { margin: 0 auto; max-width: 32rem; padding: 0; }
+.words p { margin: 0; font: 400 clamp(1.15rem, 3vw, 1.45rem)/1.6 var(--display); }
+.sign { margin: 2.5rem 0 0; color: var(--muted); font: 400 1rem var(--display); letter-spacing: .2em; }
+
+.discord { margin: 4rem 0 0; font-size: .85rem; }
+.discord a { color: var(--muted); border-bottom: 1px solid var(--line); padding-bottom: 2px; }
+.discord a:hover { color: var(--gold); border-color: var(--gold); }
+.discord span { color: var(--ember); font-size: .75rem; letter-spacing: .1em; text-transform: uppercase; margin-left: .35rem; }
+
+/* Footer */
+.site-footer { padding: 2rem 1.25rem; text-align: center; color: var(--muted); font-size: .8rem; }
+.site-footer p { margin: 0; }
+
+/* 404 */
+.lost { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1rem; }

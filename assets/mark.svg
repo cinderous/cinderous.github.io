@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Cinderous.ME mark">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f3d58a"/>
+      <stop offset="1" stop-color="#c8963e"/>
+    </linearGradient>
+  </defs>
+  <path d="M32 60 L21 35 L15 5 L27 21 L37 21 L49 5 L43 35 Z" fill="url(#g)"/>
+  <path d="M19 12 L25 22 L22 24 Z M45 12 L39 22 L42 24 Z" fill="#0d0b09" opacity=".55"/>
+  <path d="M24 31 L30 33 L25 34 Z M40 31 L34 33 L39 34 Z" fill="#e8622c"/>
+  <path d="M32 42 L29 52 L32 57 L35 52 Z" fill="#0d0b09" opacity=".35"/>
+</svg>
